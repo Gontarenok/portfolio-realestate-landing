@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-brand-950 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@layer utilities {
+  .hero-pattern {
+    background-color: #f0f7fc;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(45, 135, 188, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(232, 168, 124, 0.12) 0%, transparent 45%),
+      linear-gradient(135deg, #dceef8 0%, #f0f7fc 40%, #e8f4fa 100%);
+    background-size: 100% 100%;
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(45, 135, 188, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45, 135, 188, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .building-illustration {
+    background: linear-gradient(180deg, #b8ddf0 0%, #4fa5d4 60%, #2d87bc 100%);
+    clip-path: polygon(15% 100%, 15% 35%, 25% 25%, 25% 100%, 35% 100%, 35% 15%, 50% 5%, 65% 15%, 65% 100%, 75% 100%, 75% 30%, 85% 40%, 85% 100%);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 12px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+}
