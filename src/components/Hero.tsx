@@ -1,3 +1,4 @@
+import Image from "next/image";
 type HeroProps = {
   onOpenForm: () => void;
 };
@@ -6,7 +7,7 @@ export function Hero({ onOpenForm }: HeroProps) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="hero-pattern hero-grid relative overflow-hidden"
+      className="hero-pattern hero-grid relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: "linear-gradient(135deg, rgba(240,247,252,0.92) 0%, rgba(240,247,252,0.75) 50%), url(/images/hero.jpg)" }}
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-28">
         <div className="relative z-10">
@@ -32,15 +33,15 @@ export function Hero({ onOpenForm }: HeroProps) {
           </button>
         </div>
 
-        <div
-          className="relative mx-auto aspect-[4/3] w-full max-w-md lg:max-w-none"
-          aria-hidden
-        >
-          <div className="absolute inset-4 rounded-2xl bg-white/60 shadow-card backdrop-blur-sm" />
-          <div className="absolute bottom-8 left-8 right-8 top-12 rounded-xl building-illustration opacity-90" />
-          <div className="absolute bottom-16 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-accent-warm shadow-md" />
-          <div className="absolute right-12 top-16 h-16 w-16 rounded-full border-2 border-brand-300/50 bg-brand-50" />
-          <div className="absolute left-12 top-20 h-10 w-10 rounded-lg bg-accent-warm/30" />
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl shadow-elevated lg:max-w-none">
+          <Image
+            src="/images/hero.jpg"
+            alt="Современная квартира — пример объекта агентства"
+            width={800}
+            height={600}
+            className="h-full w-full object-cover"
+            priority
+          />
         </div>
       </div>
     </section>
